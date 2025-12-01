@@ -1,26 +1,183 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+  --accent: #ff6b35;
+  --accent-hover: #e55a2b;
+  --border: #333333;
+  --card-bg: #111111;
+  --muted: #666666;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border: var(--border);
+  --color-card-bg: var(--card-bg);
+  --color-muted: var(--muted);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
+}
+
+/* Enhanced Waveform animation */
+@keyframes wave {
+  0%, 100% {
+    transform: scaleY(0.3);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes frequencyPulse {
+  0%, 100% {
+    transform: scaleY(0.8);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scaleY(1.2);
+    opacity: 0.8;
+  }
+}
+
+.wave-bar {
+  animation: wave 1.2s ease-in-out infinite;
+  box-shadow: 0 0 4px currentColor;
+}
+
+.wave-bar:nth-child(2) { animation-delay: 0.08s; }
+.wave-bar:nth-child(3) { animation-delay: 0.16s; }
+.wave-bar:nth-child(4) { animation-delay: 0.24s; }
+.wave-bar:nth-child(5) { animation-delay: 0.32s; }
+.wave-bar:nth-child(6) { animation-delay: 0.4s; }
+.wave-bar:nth-child(7) { animation-delay: 0.48s; }
+.wave-bar:nth-child(8) { animation-delay: 0.56s; }
+.wave-bar:nth-child(9) { animation-delay: 0.64s; }
+.wave-bar:nth-child(10) { animation-delay: 0.72s; }
+.wave-bar:nth-child(11) { animation-delay: 0.8s; }
+.wave-bar:nth-child(12) { animation-delay: 0.88s; }
+.wave-bar:nth-child(13) { animation-delay: 0.96s; }
+.wave-bar:nth-child(14) { animation-delay: 1.04s; }
+.wave-bar:nth-child(15) { animation-delay: 1.12s; }
+.wave-bar:nth-child(16) { animation-delay: 1.2s; }
+
+/* Frequency bars animation */
+.frequency-bar {
+  animation: frequencyPulse 0.8s ease-in-out infinite;
+}
+
+.frequency-bar:nth-child(odd) {
+  animation-delay: 0.1s;
+}
+
+.frequency-bar:nth-child(even) {
+  animation-delay: 0.2s;
+}
+
+/* Audio level indicators */
+@keyframes levelPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+  50% { opacity: 0.9; transform: scaleY(1.3); }
+}
+
+.audio-level {
+  animation: levelPulse 1s ease-in-out infinite;
+}
+
+.audio-level:nth-child(1) { animation-delay: 0s; }
+.audio-level:nth-child(2) { animation-delay: 0.1s; }
+.audio-level:nth-child(3) { animation-delay: 0.2s; }
+.audio-level:nth-child(4) { animation-delay: 0.3s; }
+.audio-level:nth-child(5) { animation-delay: 0.4s; }
+
+/* Visualizer glow effects */
+.visualizer-glow {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.visualizer-glow:hover {
+  filter: drop-shadow(0 0 12px currentColor);
+}
+
+/* Background patterns */
+.visualizer-bg {
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+}
+
+/* Smooth transitions for all visual elements */
+.wave-bar, .frequency-bar, .audio-level {
+  will-change: transform, opacity;
+}
+
+/* Emotion indicator animation */
+@keyframes pulse-emotion {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.emotion-indicator {
+  animation: pulse-emotion 2s ease-in-out infinite;
+}
+
+/* Button hover effects */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--card-bg);
+  border-color: var(--accent);
+}
+
+/* Focus states for accessibility */
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }

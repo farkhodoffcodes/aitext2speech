@@ -1,102 +1,86 @@
-import Image from "next/image";
+import ThemeToggle from "./components/ThemeToggle";
+import TTSForm from "./components/TTSForm";
+import { MicrophoneIcon, SparklesIcon } from "@heroicons/react/24/outline";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="flex justify-between items-center p-6 border-b border-border">
+        <div className="flex items-center space-x-3">
+          <div className="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
+            <MicrophoneIcon className="w-6 h-6 text-white" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold text-foreground">AI Voice Studio</h1>
+            <p className="text-sm text-muted">Express yourself with emotion</p>
+          </div>
         </div>
+        <ThemeToggle />
+      </header>
+
+      {/* Main Content */}
+      <main className="container mx-auto px-6 py-8">
+        {/* Hero Section */}
+        <section className="text-center mb-12">
+          <div className="flex items-center justify-center mb-4">
+            <SparklesIcon className="w-8 h-8 text-accent mr-3" />
+            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-accent to-orange-300 bg-clip-text text-transparent">
+              Transform Text into Emotion
+            </h2>
+          </div>
+          <p className="text-lg text-muted max-w-2xl mx-auto leading-relaxed">
+            Experience the future of voice synthesis with customizable emotions, accents, and personalities.
+            Create natural, expressive speech that captivates your audience.
+          </p>
+        </section>
+
+        <hr className="border-border mb-12" />
+
+        {/* TTS Form Section */}
+        <section className="max-w-4xl mx-auto">
+          <TTSForm />
+        </section>
+
+        <hr className="border-border mt-12 mb-8" />
+
+        {/* Features Section */}
+        <section className="grid md:grid-cols-3 gap-8 mt-16">
+          <div className="text-center p-6 bg-card-bg rounded-lg border border-border">
+            <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mx-auto mb-4">
+              <SparklesIcon className="w-6 h-6 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold mb-2">Emotional Intelligence</h3>
+            <p className="text-muted text-sm">Express joy, anger, sadness, and more with natural voice modulation</p>
+          </div>
+
+          <div className="text-center p-6 bg-card-bg rounded-lg border border-border">
+            <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mx-auto mb-4">
+              <MicrophoneIcon className="w-6 h-6 text-white" />
+            </div>
+            <h3 className="text-lg font-semibold mb-2">Global Accents</h3>
+            <p className="text-muted text-sm">Choose from multiple languages and regional accents</p>
+          </div>
+
+          <div className="text-center p-6 bg-card-bg rounded-lg border border-border">
+            <div className="w-12 h-12 bg-accent rounded-lg flex items-center justify-center mx-auto mb-4">
+              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-semibold mb-2">Real-time Visualization</h3>
+            <p className="text-muted text-sm">Watch your words come alive with animated waveforms</p>
+          </div>
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="border-t border-border mt-16">
+        <div className="container mx-auto px-6 py-8">
+          <div className="text-center text-muted text-sm">
+            <p>© 2024 AI Voice Studio. Powered by advanced neural networks.</p>
+          </div>
+        </div>
       </footer>
     </div>
   );
